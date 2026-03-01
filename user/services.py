@@ -1,0 +1,7 @@
+# creat a method that creates users
+
+from .models import User
+
+def create_user(validated_data):
+    user = User.objects.create_user(**validated_data)
+    return user
