@@ -35,7 +35,7 @@ class Wallet(models.Model):
     #model.PROTECT am saying that you cant delete records
     #but with CASCADE i can be able to delete records, IF I DELETE THE PARENT THE CHILD SHOULD BE DELETED
 
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='wallet')
 
 class Transaction(models.Model):
     TRANSACTION_TYPE = (

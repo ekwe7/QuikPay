@@ -32,11 +32,16 @@ from django.core.mail import send_mail
 
 def create_notification(user):
     notif = Notification.objects.create(
-        user=user,
-        message=f"""Hi {user.first_name} Welcome to QuickPay!\n 
+        wallet=user.wallet.wallet_number,
+        # user=user,
+        message=f"""
+        Hi {user.first_name} Welcome to QuickPay!\n 
         Your wallet number is: {user.wallet.wallet_number}
         Your alternate wallet number is: {user.wallet.account_number}
+        
+        Thank you for Choosing QuickPay!
 """,
+        event_type='USER_WALLET_CREATED;',
     )
 
     send_mail(
